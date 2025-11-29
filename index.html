@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CyberLink // HACK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        overscroll-behavior: none;
+        touch-action: none;
+        background-color: #050505;
+        font-family: 'Orbitron', sans-serif;
+      }
+      
+      /* 赛博朋克扫描线背景 */
+      .bg-cyber-grid {
+        background-size: 40px 40px;
+        background-image:
+          linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+        mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      }
+
+      /* 霓虹文字发光 */
+      .text-neon-cyan {
+        color: #00f3ff;
+        text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff;
+      }
+      .text-neon-pink {
+        color: #ff00ff;
+        text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+      }
+
+      /* 故障动画 */
+      @keyframes glitch {
+        0% { transform: translate(0) }
+        20% { transform: translate(-2px, 2px) }
+        40% { transform: translate(-2px, -2px) }
+        60% { transform: translate(2px, 2px) }
+        80% { transform: translate(2px, -2px) }
+        100% { transform: translate(0) }
+      }
+      .glitch-hover:hover {
+        animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+      }
+
+      /* 连接线生长动画 */
+      @keyframes grow-h {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes grow-v {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+      .animate-grow-h {
+        transform-origin: center;
+        animation: grow-h 0.15s ease-out forwards;
+      }
+      .animate-grow-v {
+        transform-origin: center;
+        animation: grow-v 0.15s ease-out forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-[#050505] text-cyan-50 overflow-hidden">
+    <div id="root"></div>
+  </body>
+</html>
